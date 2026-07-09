@@ -2,6 +2,8 @@
   --ink: #111827;
   --paper: #f4f7f2;
   --accent: #f59e0b;
+  --page-padding: clamp(18px, 3vh, 32px);
+  --gallery-gap: clamp(10px, 1.8vh, 18px);
   --shadow: 0 24px 70px rgba(17, 24, 39, 0.2);
 }
 
@@ -14,11 +16,11 @@ html {
 }
 
 body {
-  min-height: 100vh;
+  min-height: 100dvh;
   margin: 0;
   display: grid;
   place-items: center;
-  padding: 32px;
+  padding: var(--page-padding);
   background:
     radial-gradient(circle at 18% 18%, rgba(245, 158, 11, 0.15), transparent 28%),
     radial-gradient(circle at 82% 12%, rgba(20, 184, 166, 0.14), transparent 26%),
@@ -30,14 +32,15 @@ body {
 }
 
 main {
-  width: min(100%, 1120px);
+  width: min(100%, 1680px);
 }
 
 .gallery {
   display: grid;
   grid-template-columns: repeat(3, minmax(0, 1fr));
-  grid-auto-rows: 220px;
-  gap: 18px;
+  grid-template-rows: repeat(4, minmax(0, 1fr));
+  gap: var(--gallery-gap);
+  height: min(760px, calc(100dvh - (var(--page-padding) * 2)));
 }
 
 .gallery-card {
@@ -48,6 +51,7 @@ main {
   border-radius: 8px;
   background: #111827;
   box-shadow: var(--shadow);
+  outline: 1px solid rgba(0, 0, 0, 0.1);
   isolation: isolate;
   opacity: 0;
   transform: translateY(24px) scale(0.98);
@@ -173,13 +177,18 @@ main {
 }
 
 @media (max-width: 900px) {
+  :root {
+    --page-padding: 20px;
+    --gallery-gap: 12px;
+  }
+
   body {
-    padding: 24px;
+    padding: var(--page-padding);
   }
 
   .gallery {
     grid-template-columns: repeat(2, minmax(0, 1fr));
-    grid-auto-rows: 210px;
+    grid-template-rows: repeat(5, minmax(0, 1fr));
   }
 
   .gallery-card--featured {
@@ -188,15 +197,24 @@ main {
 }
 
 @media (max-width: 620px) {
+  :root {
+    --page-padding: 16px;
+    --gallery-gap: 14px;
+  }
+
   body {
     display: block;
-    padding: 16px;
+    min-height: 100vh;
+    padding: var(--page-padding);
   }
 
   .gallery {
     grid-template-columns: 1fr;
-    grid-auto-rows: 260px;
-    gap: 14px;
+    grid-template-rows: none;
+    grid-auto-rows: minmax(220px, 32vh);
+    height: auto;
+    min-height: 0;
+    gap: var(--gallery-gap);
   }
 
   .gallery-card--featured {
