@@ -2,8 +2,10 @@
   --ink: #111827;
   --paper: #f4f7f2;
   --accent: #f59e0b;
-  --page-padding: clamp(18px, 3vh, 32px);
+  --page-padding-block: clamp(18px, 3vh, 32px);
+  --page-padding-inline: clamp(24px, 8vw, 140px);
   --gallery-gap: clamp(10px, 1.8vh, 18px);
+  --gallery-height: min(760px, calc(100dvh - (var(--page-padding-block) * 2)));
   --shadow: 0 24px 70px rgba(17, 24, 39, 0.2);
 }
 
@@ -20,7 +22,7 @@ body {
   margin: 0;
   display: grid;
   place-items: center;
-  padding: var(--page-padding);
+  padding: var(--page-padding-block) var(--page-padding-inline);
   background:
     radial-gradient(circle at 18% 18%, rgba(245, 158, 11, 0.15), transparent 28%),
     radial-gradient(circle at 82% 12%, rgba(20, 184, 166, 0.14), transparent 26%),
@@ -32,7 +34,7 @@ body {
 }
 
 main {
-  width: min(100%, 1680px);
+  width: min(100%, 1120px, calc(var(--gallery-height) * 1.4));
 }
 
 .gallery {
@@ -40,7 +42,7 @@ main {
   grid-template-columns: repeat(3, minmax(0, 1fr));
   grid-template-rows: repeat(4, minmax(0, 1fr));
   gap: var(--gallery-gap);
-  height: min(760px, calc(100dvh - (var(--page-padding) * 2)));
+  height: var(--gallery-height);
 }
 
 .gallery-card {
@@ -178,17 +180,24 @@ main {
 
 @media (max-width: 900px) {
   :root {
-    --page-padding: 20px;
+    --page-padding-block: 20px;
+    --page-padding-inline: clamp(20px, 5vw, 48px);
     --gallery-gap: 12px;
+    --gallery-height: min(780px, calc(100dvh - (var(--page-padding-block) * 2)));
   }
 
   body {
-    padding: var(--page-padding);
+    padding: var(--page-padding-block) var(--page-padding-inline);
+  }
+
+  main {
+    width: min(100%, 760px, calc(var(--gallery-height) * 0.95));
   }
 
   .gallery {
     grid-template-columns: repeat(2, minmax(0, 1fr));
-    grid-template-rows: repeat(5, minmax(0, 1fr));
+    grid-template-rows: repeat(6, minmax(0, 1fr));
+    grid-auto-rows: minmax(0, 1fr);
   }
 
   .gallery-card--featured {
@@ -198,14 +207,19 @@ main {
 
 @media (max-width: 620px) {
   :root {
-    --page-padding: 16px;
+    --page-padding-block: 16px;
+    --page-padding-inline: 16px;
     --gallery-gap: 14px;
   }
 
   body {
     display: block;
     min-height: 100vh;
-    padding: var(--page-padding);
+    padding: var(--page-padding-block) var(--page-padding-inline);
+  }
+
+  main {
+    width: 100%;
   }
 
   .gallery {
