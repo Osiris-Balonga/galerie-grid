@@ -2,6 +2,11 @@
 
 Composant de galerie responsive realise pour le projet 4.2 de la phase HTML/CSS/Git.
 
+## Demo
+
+- GitHub Pages : https://osiris-balonga.github.io/galerie-grid/
+- Repository : https://github.com/Osiris-Balonga/galerie-grid
+
 ## Objectif
 
 Creer une galerie de paysages en CSS Grid avec une image mise en avant, des overlays au hover et une adaptation mobile/tablette/desktop.
